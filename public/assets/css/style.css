@@ -1,0 +1,636 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+/* Isso remove as travas invisíveis que impedem o nav de encostar nas bordas */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    overflow-x: hidden; /* Evita barras de rolagem laterais indesejadas */
+}
+
+/* ====================================================================*/
+nav {
+    width: 100vw; /* Usa 100% da largura da janela de visualização */
+    margin: 0;
+    left: 0;
+    right: 0;
+    
+    /* Mantendo o que já fiz */
+    background-color: #2c3e50;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/*tudo sobre o header:*/
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #dce8e3;
+}
+
+nav {
+    background-color: #2c3e50; /* Azul escuro profissional */
+    height: 180px;               
+    width: 100%;               
+    display: flex;
+    align-items: center;        
+    justify-content: space-around; 
+    padding: 0 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    position: sticky;           /*Era pra fixar no topo ao rolar */
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    padding: 10px 15px;
+    border-radius: 4px;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #e67e22; /* Laranja suave no hover */
+}
+
+/* Estilização para o nome do usuário logado */
+.user-info {
+    color: #27ae60; /* Verde esmeralda (mais elegante que o 00ff00) */
+    font-weight: bold;
+    font-size: 14px;
+    border: 1px solid #27ae60;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+/* Botão de sair com destaque */
+.btn-sair {
+    color: #e74c3c !important; /* Vermelho mais moderno */
+}
+
+.btn-sair:hover {
+    background-color: rgba(231, 76, 60, 0.1) !important;
+}
+
+.erro-admin {
+    color: white;
+    background-color: #e74c3c;
+    padding: 10px;
+    border-radius: 5px;
+    width: fit-content;
+    margin: 20px auto;
+    text-align: center;
+    font-weight: bold;
+
+    animation: fadeOut 4s forwards;
+}
+
+@keyframes fadeOut {
+    0%   { opacity: 1; }
+    70%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+body { 
+    font-family: Arial, sans-serif; 
+    text-align: center; 
+    padding: 50px; 
+
+    /* background: #dadde3; */
+     /* background: linear-gradient(135deg, #dadde3, #7c8594, #2f3540); */
+    background-attachment: fixed;
+}
+nav { 
+    background: rgba(0, 0, 255, 0.705); 
+    padding: 15px; 
+    margin-bottom: 30px; 
+}
+nav a { 
+    color: white; 
+    margin: 0 15px; 
+    text-decoration: none; 
+    font-weight: bold; 
+}
+.btn { 
+    padding: 10px 20px; 
+    background: #28a745; 
+    color: white; 
+    border-radius: 5px; 
+    text-decoration: none 
+}
+
+.status-disponivel {
+    color: green;
+    font-weight: bold;
+}
+
+.status-adotado {
+    color: red;
+    font-weight: bold;
+}
+
+/*Listar.php*/
+
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+
+th {
+    background: #4e54c8;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background: #f2f2f2;
+}
+
+tr:hover {
+    background: #ddd;
+}
+
+/* Botoes*/
+button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.btn-voltar button {
+    background: #6c757d;
+    color: white;
+}
+
+a button {
+    background: #28a745;
+    color: white;
+}
+
+/* Home*/
+.container-home {
+    text-align: center;
+    margin-top: 50px;
+    color: orange;
+}
+
+.subtitulo {
+    color: orange;
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 550px;
+    padding: 20px;
+    border-radius: 10px;
+    text-decoration: none;
+
+    color: orange;
+    /* background: white; */
+    background: rgb(21, 21, 34);
+
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card.admin {
+    border: 2px solid #dc3545;
+}
+
+/*Create animal*/
+.form-container {
+    width: 420px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+
+    /* NOVO: borda + sombra mais forte */
+    border: 1px solid #958989;
+    box-shadow: 0px 8px 20px rgba(1,1,1,0.15);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/*  MAIS ESPAÇO */
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* INPUTS MAIS VISÍVEIS */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 10px;
+    border-radius: 6px;
+
+    /*  borda melhor */
+    border: 1px solid #bbb;
+
+    /*  fundo leve */
+    background: #fafafa;
+
+    transition: 0.2s;
+}
+
+/*  EFEITO AO CLICAR */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border: 1px solid #4e54c8;
+    background: #fff;
+
+    /*  glow bonito */
+    box-shadow: 0 0 5px rgba(78,84,200,0.4);
+}
+
+textarea {
+    resize: none;
+    height: 90px;
+}
+
+/* BOTÃO */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: #4e54c8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    background: #3b40a0;
+    transform: scale(1.02);
+}
+
+.dog img{
+    width: 150px;    
+    height: auto;    /* Mantém a proporção para não achatar o cachorro */
+    display: block;  /* Ajuda no controle de margens */
+    margin: 0 auto;  /* Garante que ela continue centralizada dentro da div */
+}
+
+/*Sobre nós*/
+.sobre-container {
+    text-align: center;
+    margin: 40px;
+    color: rgb(230, 158, 23);
+}
+
+.intro {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    
+}
+
+.sobre-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.sobre-card {
+    width: 250px;
+    background: gray;
+    border-radius: 12px;
+    padding: 20px;
+    color: white;
+
+    border: 1px solid #ddd;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+
+    transition: 0.3s;
+}
+
+.sobre-card:hover {
+    transform: scale(1.05);
+}
+
+.sobre-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.sobre-card h3 {
+    margin-bottom: 10px;
+}
+
+/*Erro*/
+.erro-container {
+    width: 400px;
+    margin: 80px auto;
+    padding: 30px;
+    text-align: center;
+
+    background: #fff;
+    border-radius: 12px;
+
+    border: 1px solid #f5c2c7;
+    box-shadow: 0px 8px 20px rgba(220,53,69,0.2);
+}
+
+.erro-container h2 {
+    color: #dc3545;
+    margin-bottom: 15px;
+}
+
+.erro-container p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.info-destaque-1 {
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+
+    margin-top: 60px; /*  espaço dos cards */
+
+    padding: 30px;
+    border-radius: 12px;
+
+    /* background: white;  */
+     /* background: #360eff; */
+
+    color: blue;
+}
+
+/* Quando a div tiver as duas classes, ela inverte a ordem */
+.info-destaque-1 {
+    flex-direction: row-reverse;
+}
+
+/* Ajuste de margem para o novo posicionamento */
+.info-destaque-1 .info-img {
+    margin-right: 0;
+    margin-left: 20px;
+}
+
+/* Opcional: Alinha o texto para a direita para acompanhar a foto */
+.info-destaque-1 .info-text {
+    text-align: center;
+}
+
+.info-destaque-2{
+     height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+
+    margin-top: 60px; /*  espaço dos cards */
+
+    padding: 30px;
+    border-radius: 12px;
+
+     /* background: white; */
+    color: blue;   
+}
+
+
+/*card(bloco destacado na home)*/
+/* BLOCO DESTACADO */
+.info-destaque {
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+
+    margin-top: 60px; /*  espaço dos cards */
+
+    padding: 30px;
+    border-radius: 12px;
+
+    /* background: white;  */
+    color: blue;
+}
+
+/* IMAGEM */
+.info-img img {
+     width: 350px;
+    border-radius: 50%;
+    height: 100%;       /* Obriga a imagem a ter a altura do pai (.info-img) */
+    max-height: 100%;   /* Garante que não passe disso */
+    object-fit: cover;  /* Preenche o espaço, cortando as bordas se necessário, sem achatar */
+}
+.info-img {
+    height: 100%;
+ 
+}
+
+.info-img-1{
+    width: 350px;
+    height: 600px;
+    padding-left: 110px;
+    z-index: 10;
+    
+}
+
+/* TEXTO */
+.info-text {
+    max-width: 700px;
+}
+
+
+.info-text h2 {
+    margin-bottom: 15px;
+}
+
+.info-text p {
+    color: rgb(202, 134, 8);
+    margin-bottom: 15px;
+}
+
+/* BOTÃO */
+.btn-main {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #6366f1;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+
+    transition: 0.3s;
+}
+
+.btn-main:hover {
+    background: #4f46e5;
+}
+
+.btn-listar{
+    justify-content: center;
+    display: flex;
+    justify-content: space-around
+}
+
+.editar-usuario{
+   
+    justify-content: center;
+    text-align: center;
+    width: 400px; /* Defina uma largura para não ocupar a tela toda */
+    margin: 50px auto; /* Centraliza a caixa na tela */
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+}
+.editar-usuario form{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.editar-usuario input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.editar-usuario button {
+    padding: 10px;
+    /* background-color: #28a745; */
+    background-color: #4e54c8;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.editar-usuario a {
+    text-align: center;
+    text-decoration: none;
+    color: #666;
+    font-size: 14px;
+}
+
+/*Foto final*/
+.secao-final {
+    margin-top: 60px;    /* Isso cria o espaço de afastamento em relação à div de cima */
+    text-align: center;   /* Centraliza a imagem se ela for menor que a largura da tela */
+    padding-bottom: 40px; /* Dá um respiro antes do rodapé (footer) */
+}
+
+.secao-final img {
+    max-width: 500px;
+    width: 100%;      /* Garante que a imagem não ultrapasse a tela */
+    height: auto;
+    border-radius: 10px;  /* Mantém o padrão arredondado que você usou no resto do site */
+}
+
+/* sobre nos: frase final*/
+.sobre-final {
+    max-width: 800px;
+    margin: 50px auto;
+    text-align: center;
+    padding: 20px;
+    color: orange;
+}
+
+.sobre-final h2, .sobre-final h3 {
+    color: #0d4f9a; /* Ou a cor principal do seu site */
+    margin-bottom: 20px;
+}
+
+.sobre-final blockquote {
+    font-style: italic;
+    font-size: 1.2rem;
+    border-left: 4px solid #4a90e2;
+    padding-left: 20px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+}
+
+.sobre-final hr {
+    border: 0;
+    border-top: 1px solid rgba(248, 242, 242, 0.1);
+    margin-bottom: 40px;
+}
+
+footer{
+    /* border: 1px solid white; */
+    height: 150px;
+    background: rgba(0, 0, 255, 0.705); 
+    padding: 65px; 
+    margin-bottom: 30px; 
+    color: white;
+}
+
+/* sobre os ID's*/
+#titulo-sucam {
+    transition: opacity 0.5s ease;
+}
+
+
+#cadastrar-animal {
+    transition: opacity 0.5s ease;
+}
+
+
+
+
